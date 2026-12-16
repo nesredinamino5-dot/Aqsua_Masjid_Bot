@@ -1,0 +1,14 @@
+[Unit]
+Description=Aqsua Masjid Telegram Bot Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/var/www/Aqsua_Masjid_Bot
+ExecStart=/var/www/Aqsua_Masjid_Bot/venv/bin/python bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

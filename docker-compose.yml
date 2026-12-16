@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  aqsua_bot:
+    build: .
+    container_name: aqsua_masjid_bot
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - bot_data:/app/database
+
+volumes:
+  bot_data:
