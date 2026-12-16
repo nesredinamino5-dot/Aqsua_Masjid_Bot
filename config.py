@@ -1,19 +1,16 @@
-
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
 
-BOT_TOKEN = os.getenv("BOT_TOKEN")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "9259935584:AAG5_tBfxoDFd4dvYJm9U_0jei6RC4qK0-0").strip()
 
+raw_admin_ids = os.getenv("ADMIN_IDS", "665168930")
 ADMIN_IDS = [
     int(admin_id.strip())
-    for admin_id in os.getenv("ADMIN_IDS", "").split(",")
+    for admin_id in raw_admin_ids.split(",")
     if admin_id.strip().isdigit()
 ]
 
-if not BOT_TOKEN:
-    raise ValueError("BOT_TOKEN is missing from .env file!")
-
 if not ADMIN_IDS:
-    raise ValueError("ADMIN_IDS is missing from .env file!")
+    ADMIN_IDS = [665168930]
