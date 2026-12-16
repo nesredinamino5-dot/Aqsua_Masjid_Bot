@@ -15,6 +15,10 @@ import student
 import admin
 import reminders
 
+import os
+import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
+
 # Enable logging
 logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
@@ -23,7 +27,30 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
+class HealthCheckHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Aqsua Masjid Bot is active!")
+
+    def log_message(self, format, *args):
+        pass  # Disable verbose HTTP logging
+
+
+def start_health_check_server():
+    port = int(os.environ.get("PORT", 8080))
+    try:
+        server = HTTPServer(("0.0.0.0", port), HealthCheckHandler)
+        logger.info(f"Health check HTTP server started on port {port}")
+        server.serve_forever()
+    except Exception as e:
+        logger.warning(f"Could not start health check server: {e}")
+
+
 def main():
+    # 0. Start Health Check HTTP Server for Cloud Hosting (Render/Koyeb)
+    threading.Thread(target=start_health_check_server, daemon=True).start()
+
     # 1. Initialize SQLite Database
     db.initialize_database()
 
