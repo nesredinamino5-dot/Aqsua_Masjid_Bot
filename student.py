@@ -31,7 +31,16 @@ ETHIOPIAN_MONTHS = [
 ]
 
 
-def get_student_main_keyboard(is_admin: bool = False):
+def get_student_main_keyboard(student_registered: bool = False, is_admin: bool = False):
+    if not student_registered:
+        keyboard = [
+            [KeyboardButton("📝 ተመዝገብ")],
+            [KeyboardButton("❓ እገዛ")]
+        ]
+        if is_admin:
+            keyboard.append([KeyboardButton("⚙️ የአድሚን ፓነል")])
+        return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+
     keyboard = [
         [KeyboardButton("💰 ድጋፍ ለመክፈል"), KeyboardButton("📋 የክፍያ ታሪክ")],
         [KeyboardButton("🏦 የባንክ ሂሳብ"), KeyboardButton("👤 የኔ መገለጫ")],
@@ -48,6 +57,7 @@ async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     is_admin = user_id in ADMIN_IDS
     student = db.get_student_by_telegram_id(user_id)
+    is_registered = student is not None
 
     welcome_msg = (
         "🕌 **አሰላሙ ዓለይኩም ወራሕመቱልላሂ ወበረካቱህ!**\n\n"
@@ -60,15 +70,15 @@ async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "• 🏦 የባንክ ሂሳብ መረጃዎችን ማየት\n\n"
     )
 
-    if student:
-        welcome_msg += f"እንኳን ደህና መጡ **{student['full_name']}**! እባክዎ ከታች ያሉትን ቁልፎች በመጠቀም ያግኙ።"
+    if is_registered:
+        welcome_msg += f"እንኳን ደህና መጡ **{student['full_name']}**! እባክዎ ከታች ያሉትን ቁልፎች በመጠቀም አገልግሎቱን ያግኙ።"
     else:
-        welcome_msg += "ለመመዝገብ እባክዎ **/register** የሚለውን ይጫኑ ወይም ከታች ያለውን ቁልፍ ይጠቀሙ።"
+        welcome_msg += "ለመመዝገብ እባክዎ ከታች የሚገኘውን **📝 ተመዝገብ** የሚለውን ቁልፍ ወይም **/register** ይጫኑ።"
 
     await update.message.reply_text(
         welcome_msg,
         parse_mode="Markdown",
-        reply_markup=get_student_main_keyboard(is_admin)
+        reply_markup=get_student_main_keyboard(student_registered=is_registered, is_admin=is_admin)
     )
 
 
@@ -179,7 +189,7 @@ async def reg_get_year(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "በአል-አቅሷ መስጂድ የድጋፍ ስርዓት ስለተመዘገቡ እናመሰግናለን።\n"
         "አላህ መልካም ምንዳችሁን ይክፈላችሁ! 🤲",
         parse_mode="Markdown",
-        reply_markup=get_student_main_keyboard(is_admin)
+        reply_markup=get_student_main_keyboard(student_registered=True, is_admin=is_admin)
     )
 
     context.user_data.clear()
@@ -190,9 +200,11 @@ async def cancel_registration(update: Update, context: ContextTypes.DEFAULT_TYPE
     context.user_data.clear()
     user_id = update.effective_user.id
     is_admin = user_id in ADMIN_IDS
+    student = db.get_student_by_telegram_id(user_id)
+    is_registered = student is not None
     await update.message.reply_text(
-        "❌ ምዝገባው ተቋርጧል።\nእንደገና ለመመዝገብ /register ይጫኑ።",
-        reply_markup=get_student_main_keyboard(is_admin)
+        "❌ ምዝገባው ተቋርጧል።\nእንደገና ለመመዝገብ /register ወይም 📝 ተመዝገብ የሚለውን ይጫኑ።",
+        reply_markup=get_student_main_keyboard(student_registered=is_registered, is_admin=is_admin)
     )
     return ConversationHandler.END
 
@@ -202,12 +214,14 @@ async def cancel_registration(update: Update, context: ContextTypes.DEFAULT_TYPE
 async def pay_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     telegram_id = update.effective_user.id
     student = db.get_student_by_telegram_id(telegram_id)
+    is_admin = telegram_id in ADMIN_IDS
 
     if not student:
         await update.message.reply_text(
             "⚠️ **ክፍያ ለመክፈል አስቀድመው መመዝገብ አለብዎት!**\n\n"
-            "እባክዎ መጀመሪያ **/register** በመጫን ይመዝገቡ።",
-            parse_mode="Markdown"
+            "እባክዎ መጀመሪያ **📝 ተመዝገብ** የሚለውን ቁልፍ በመጫን ወይም በ **/register** ይመዝገቡ።",
+            parse_mode="Markdown",
+            reply_markup=get_student_main_keyboard(student_registered=False, is_admin=is_admin)
         )
         return ConversationHandler.END
 
@@ -411,9 +425,11 @@ async def cancel_payment(update: Update, context: ContextTypes.DEFAULT_TYPE):
     context.user_data.clear()
     user_id = update.effective_user.id
     is_admin = user_id in ADMIN_IDS
+    student = db.get_student_by_telegram_id(user_id)
+    is_registered = student is not None
     await update.message.reply_text(
         "❌ ክፍያው ተቋርጧል።",
-        reply_markup=get_student_main_keyboard(is_admin)
+        reply_markup=get_student_main_keyboard(student_registered=is_registered, is_admin=is_admin)
     )
     return ConversationHandler.END
 
@@ -422,10 +438,16 @@ async def cancel_payment(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def view_history(update: Update, context: ContextTypes.DEFAULT_TYPE):
     telegram_id = update.effective_user.id
+    is_admin = telegram_id in ADMIN_IDS
     student = db.get_student_by_telegram_id(telegram_id)
 
     if not student:
-        await update.message.reply_text("⚠️ እባክዎ መጀመሪያ በ **/register** ይመዝገቡ።", parse_mode="Markdown")
+        await update.message.reply_text(
+            "⚠️ **ይህን አገልግሎት ለመጠቀም አስቀድመው መመዝገብ አለብዎት!**\n\n"
+            "እባክዎ መጀመሪያ **📝 ተመዝገብ** የሚለውን ቁልፍ በመጫን ወይም በ **/register** ይመዝገቡ።",
+            parse_mode="Markdown",
+            reply_markup=get_student_main_keyboard(student_registered=False, is_admin=is_admin)
+        )
         return
 
     payments = db.get_student_payments(student["id"])
@@ -463,6 +485,19 @@ async def view_history(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def view_bank_info(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    telegram_id = update.effective_user.id
+    is_admin = telegram_id in ADMIN_IDS
+    student = db.get_student_by_telegram_id(telegram_id)
+
+    if not student:
+        await update.message.reply_text(
+            "⚠️ **ይህን አገልግሎት ለመጠቀም አስቀድመው መመዝገብ አለብዎት!**\n\n"
+            "እባክዎ መጀመሪያ **📝 ተመዝገብ** የሚለውን ቁልፍ በመጫን ወይም በ **/register** ይመዝገቡ።",
+            parse_mode="Markdown",
+            reply_markup=get_student_main_keyboard(student_registered=False, is_admin=is_admin)
+        )
+        return
+
     account_name = db.get_setting("account_name", "ጀሚል ሮባ እና አብዱልሀሚድ ሁሴን")
     cbe_account = db.get_setting("cbe_account", "1000626029373")
     boa_account = db.get_setting("boa_account", "187945704")
@@ -482,10 +517,16 @@ async def view_bank_info(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def view_profile(update: Update, context: ContextTypes.DEFAULT_TYPE):
     telegram_id = update.effective_user.id
+    is_admin = telegram_id in ADMIN_IDS
     student = db.get_student_by_telegram_id(telegram_id)
 
     if not student:
-        await update.message.reply_text("⚠️ እባክዎ መጀመሪያ በ **/register** ይመዝገቡ።", parse_mode="Markdown")
+        await update.message.reply_text(
+            "⚠️ **ይህን አገልግሎት ለመጠቀም አስቀድመው መመዝገብ አለብዎት!**\n\n"
+            "እባክዎ መጀመሪያ **📝 ተመዝገብ** የሚለውን ቁልፍ በመጫን ወይም በ **/register** ይመዝገቡ።",
+            parse_mode="Markdown",
+            reply_markup=get_student_main_keyboard(student_registered=False, is_admin=is_admin)
+        )
         return
 
     msg = (
