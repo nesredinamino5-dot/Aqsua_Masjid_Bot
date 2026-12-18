@@ -179,9 +179,7 @@ def main():
     # Short polling timeout (5s) for PythonAnywhere proxy compatibility
     app.run_polling(
         timeout=5,
-        poll_interval=1.0,
-        read_timeout=10.0,
-        connect_timeout=10.0
+        poll_interval=1.0
     )
 
 
