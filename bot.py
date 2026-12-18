@@ -55,32 +55,22 @@ def main():
     db.initialize_database()
 
     # 2. Configure Proxy (Required for PythonAnywhere free tier)
-    is_pa = os.path.exists("/etc/pythonanywhere") or "PYTHONANYWHERE_SITE" in os.environ
-    proxy_url = os.environ.get("HTTP_PROXY") or os.environ.get("http_proxy")
+    is_pa = os.path.exists("/etc/pythonanywhere") or "PYTHONANYWHERE_SITE" in os.environ or os.path.exists("/home/Nesredin")
 
-    if is_pa or not proxy_url:
-        # Auto-set proxy if on PythonAnywhere
-        if is_pa:
-            proxy_url = "http://proxy.server:3128"
-            os.environ["HTTP_PROXY"] = proxy_url
-            os.environ["HTTPS_PROXY"] = proxy_url
-            os.environ["http_proxy"] = proxy_url
-            os.environ["https_proxy"] = proxy_url
-
-    if proxy_url:
+    if is_pa:
         from telegram.request import HTTPXRequest
-        logger.info(f"Using proxy for Telegram requests: {proxy_url}")
-        req_adapter = HTTPXRequest(
-            proxy=proxy_url,
-            http_version="1.1",
-            connect_timeout=30.0,
-            read_timeout=30.0,
-            write_timeout=30.0,
-            pool_timeout=30.0
-        )
+        logger.info("PythonAnywhere environment detected. Using proxy http://proxy.server:3128")
+        req_adapter = HTTPXRequest(proxy="http://proxy.server:3128", http_version="1.1")
         app = Application.builder().token(BOT_TOKEN).request(req_adapter).build()
     else:
-        app = Application.builder().token(BOT_TOKEN).build()
+        proxy_url = os.environ.get("HTTP_PROXY") or os.environ.get("http_proxy")
+        if proxy_url:
+            from telegram.request import HTTPXRequest
+            logger.info(f"Using environment proxy: {proxy_url}")
+            req_adapter = HTTPXRequest(proxy=proxy_url, http_version="1.1")
+            app = Application.builder().token(BOT_TOKEN).request(req_adapter).build()
+        else:
+            app = Application.builder().token(BOT_TOKEN).build()
 
     # 3. Registration Conversation Handler
     reg_handler = ConversationHandler(
