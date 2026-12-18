@@ -176,7 +176,13 @@ def main():
     logger.info("Aqsua Masjid Bot starting polling...")
     print("🕌 Aqsua Masjid Bot is running successfully!")
 
-    app.run_polling()
+    # Short polling timeout (5s) for PythonAnywhere proxy compatibility
+    app.run_polling(
+        timeout=5,
+        poll_interval=1.0,
+        read_timeout=10.0,
+        connect_timeout=10.0
+    )
 
 
 if __name__ == "__main__":
