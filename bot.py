@@ -54,8 +54,18 @@ def main():
     # 1. Initialize SQLite Database
     db.initialize_database()
 
-    # 2. Build Telegram Application
-    app = Application.builder().token(BOT_TOKEN).build()
+    # 2. Configure Proxy (Required for PythonAnywhere free tier)
+    proxy_url = os.environ.get("HTTP_PROXY") or os.environ.get("http_proxy")
+    if not proxy_url and (os.path.exists("/etc/pythonanywhere") or os.environ.get("PYTHONANYWHERE_SITE")):
+        proxy_url = "http://proxy.server:3128"
+
+    if proxy_url:
+        from telegram.request import HTTPXRequest
+        logger.info(f"Using proxy for Telegram requests: {proxy_url}")
+        req_adapter = HTTPXRequest(proxy=proxy_url)
+        app = Application.builder().token(BOT_TOKEN).request(req_adapter).build()
+    else:
+        app = Application.builder().token(BOT_TOKEN).build()
 
     # 3. Registration Conversation Handler
     reg_handler = ConversationHandler(
