@@ -44,6 +44,7 @@ def get_student_main_keyboard(is_admin: bool = False):
 
 
 async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    context.user_data.clear()
     user_id = update.effective_user.id
     is_admin = user_id in ADMIN_IDS
     student = db.get_student_by_telegram_id(user_id)

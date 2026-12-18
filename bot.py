@@ -143,6 +143,13 @@ def main():
         allow_reentry=True
     )
 
+    # Logger for incoming messages
+    async def log_incoming_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+        if update.message and update.message.text:
+            logger.info(f"Incoming message from {update.effective_user.id}: '{update.message.text}'")
+
+    app.add_handler(MessageHandler(filters.ALL, log_incoming_message), group=-1)
+
     # 6. Add Handlers to Application
     app.add_handler(reg_handler)
     app.add_handler(pay_handler)
