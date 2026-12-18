@@ -34,7 +34,7 @@ ETHIOPIAN_MONTHS = [
 def get_student_main_keyboard(is_admin: bool = False):
     keyboard = [
         [KeyboardButton("💰 ድጋፍ ለመክፈል"), KeyboardButton("📋 የክፍያ ታሪክ")],
-        [KeyboardButton("🏦 የባንክ ሂሳብ"), KeyboardButton("👤 መገለጫቴ")],
+        [KeyboardButton("🏦 የባንክ ሂሳብ"), KeyboardButton("👤 የኔ መገለጫ")],
         [KeyboardButton("❓ እገዛ")]
     ]
     if is_admin:

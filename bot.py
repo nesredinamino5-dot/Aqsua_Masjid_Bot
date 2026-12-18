@@ -141,7 +141,7 @@ def main():
     # Text Button Handlers
     app.add_handler(MessageHandler(filters.Regex("^📋 የክፍያ ታሪክ$"), student.view_history))
     app.add_handler(MessageHandler(filters.Regex("^🏦 የባንክ ሂሳብ$"), student.view_bank_info))
-    app.add_handler(MessageHandler(filters.Regex("^👤 መገለጫቴ$"), student.view_profile))
+    app.add_handler(MessageHandler(filters.Regex("^👤 የኔ መገለጫ$"), student.view_profile))
     app.add_handler(MessageHandler(filters.Regex("^❓ እገዛ$"), student.help_command))
     app.add_handler(MessageHandler(filters.Regex("^⚙️ የአድሚን ፓነል$"), admin.admin_panel))
 
