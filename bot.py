@@ -85,7 +85,7 @@ def main():
     reg_handler = ConversationHandler(
         entry_points=[
             CommandHandler("register", student.register_start),
-            MessageHandler(filters.Regex("ተማሪ ምዝገባ|መመዝገብ"), student.register_start)
+            MessageHandler(filters.Regex("ተመዝገብ|ምዝገባ"), student.register_start)
         ],
         states={
             student.REG_FULL_NAME: [
