@@ -76,7 +76,7 @@ def main():
     reg_handler = ConversationHandler(
         entry_points=[
             CommandHandler("register", student.register_start),
-            MessageHandler(filters.Regex("^📝 የተማሪ ምዝገባ$"), student.register_start)
+            MessageHandler(filters.Regex("ተማሪ ምዝገባ|መመዝገብ"), student.register_start)
         ],
         states={
             student.REG_FULL_NAME: [
@@ -100,7 +100,7 @@ def main():
     pay_handler = ConversationHandler(
         entry_points=[
             CommandHandler("pay", student.pay_start),
-            MessageHandler(filters.Regex("^💰 ድጋፍ ለመክፈል$"), student.pay_start)
+            MessageHandler(filters.Regex("ድጋፍ ለመክፈል"), student.pay_start)
         ],
         states={
             student.PAY_MONTH: [
@@ -154,11 +154,11 @@ def main():
     app.add_handler(CommandHandler("remind", admin.remind_command))
 
     # Text Button Handlers
-    app.add_handler(MessageHandler(filters.Regex("^📋 የክፍያ ታሪክ$"), student.view_history))
-    app.add_handler(MessageHandler(filters.Regex("^🏦 የባንክ ሂሳብ$"), student.view_bank_info))
-    app.add_handler(MessageHandler(filters.Regex("^👤 የኔ መገለጫ$"), student.view_profile))
-    app.add_handler(MessageHandler(filters.Regex("^❓ እገዛ$"), student.help_command))
-    app.add_handler(MessageHandler(filters.Regex("^⚙️ የአድሚን ፓነል$"), admin.admin_panel))
+    app.add_handler(MessageHandler(filters.Regex("የክፍያ ታሪክ"), student.view_history))
+    app.add_handler(MessageHandler(filters.Regex("ባንክ ሂሳብ"), student.view_bank_info))
+    app.add_handler(MessageHandler(filters.Regex("መገለጫ"), student.view_profile))
+    app.add_handler(MessageHandler(filters.Regex("እገዛ"), student.help_command))
+    app.add_handler(MessageHandler(filters.Regex("የአድሚን ፓነል"), admin.admin_panel))
 
     # Admin Callbacks Handler
     app.add_handler(CallbackQueryHandler(admin.admin_callback_router, pattern=r"^adm_"))
