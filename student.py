@@ -192,6 +192,26 @@ async def reg_get_year(update: Update, context: ContextTypes.DEFAULT_TYPE):
         reply_markup=get_student_main_keyboard(student_registered=True, is_admin=is_admin)
     )
 
+    # Notify Admins about new student registration
+    admin_notice = (
+        "👤 **አዲስ ተማሪ ተመዝግቧል!**\n\n"
+        f"• **ስም:** {full_name}\n"
+        f"• **ስልክ:** `{phone}`\n"
+        f"• **ዲፓርትመንት:** {dept if dept else 'አልተገለጸም'}\n"
+        f"• **ዓመት:** {year_val if year_val else 'አልተገለጸም'}\n"
+        f"• **ቀን:** {datetime.now().strftime('%Y-%m-%d %H:%M')}"
+    )
+
+    for admin_id in ADMIN_IDS:
+        try:
+            await context.bot.send_message(
+                chat_id=admin_id,
+                text=admin_notice,
+                parse_mode="Markdown"
+            )
+        except Exception as e:
+            print(f"Failed to notify admin {admin_id} about new registration: {e}")
+
     context.user_data.clear()
     return ConversationHandler.END
 

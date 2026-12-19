@@ -125,7 +125,8 @@ def main():
             ],
         },
         fallbacks=[CommandHandler("cancel", student.cancel_payment)],
-        allow_reentry=True
+        allow_reentry=True,
+        per_message=False
     )
 
     # 5. Admin Set Bank Conversation Handler
@@ -140,7 +141,8 @@ def main():
             ],
         },
         fallbacks=[CommandHandler("cancel", admin.cancel_setbank)],
-        allow_reentry=True
+        allow_reentry=True,
+        per_message=False
     )
 
     # Logger for incoming messages
