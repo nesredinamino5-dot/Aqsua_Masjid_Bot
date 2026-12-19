@@ -79,8 +79,10 @@ def initialize_database():
         "telebirr": "0911223344",
         "monthly_amount": "100",
         "instructions": "እባክዎ ክፍያ ሲፈጽሙ በምክንያት ቦታ ስምዎን ይፃፉ እና ደረሰኙን ወይም ስክሪንሾቱን በቦቱ ይላኩ።",
-        "channel_link": "https://t.me/Aqsua_Masjid_Channel",
-        "group_link": "https://t.me/Aqsua_Masjid_Group"
+        "main_channel_link": "https://t.me/wru_selefy_official_chanel",
+        "donation_group_link": "https://t.me/WRU_Selefy_Students",
+        "market_group_link": "https://t.me/Alaqsoawrustudentsmarketcenter",
+        "academic_group_link": "https://t.me/wruacademic"
     }
 
     for key, val in default_settings.items():

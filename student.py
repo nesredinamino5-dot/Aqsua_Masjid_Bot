@@ -566,17 +566,21 @@ async def view_profile(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def view_channels(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    channel_link = db.get_setting("channel_link", "https://t.me/Aqsua_Masjid_Channel")
-    group_link = db.get_setting("group_link", "https://t.me/Aqsua_Masjid_Group")
+    main_channel = db.get_setting("main_channel_link", "https://t.me/wru_selefy_official_chanel")
+    donation_group = db.get_setting("donation_group_link", "https://t.me/WRU_Selefy_Students")
+    market_group = db.get_setting("market_group_link", "https://t.me/Alaqsoawrustudentsmarketcenter")
+    academic_group = db.get_setting("academic_group_link", "https://t.me/wruacademic")
 
     keyboard = [
-        [InlineKeyboardButton("📢 ይፋዊ ቴሌግራም ቻናል", url=channel_link)],
-        [InlineKeyboardButton("💬 የጀመዓ የውይይት ግሩፕ", url=group_link)]
+        [InlineKeyboardButton("📢 የጀመዓችን ዋና ቻናል", url=main_channel)],
+        [InlineKeyboardButton("💰 የገቢ ማሰባሰቢያ ግሩፕ", url=donation_group)],
+        [InlineKeyboardButton("🛒 የገበያ ማዕከል ግሩፕ", url=market_group)],
+        [InlineKeyboardButton("📚 Academic ግሩፕ", url=academic_group)]
     ]
 
     msg = (
         "📢 **የአል-አቅሷ መስጂድ ይፋዊ ቻናሎች እና ግሩፖች**\n\n"
-        "ወቅታዊ መረጃዎችን፣ ትምህርቶችን እና ማስታወቂያዎችን ለማግኘት እባክዎ ከታች ያሉትን ቁልፎች በመጫን ቻናላችንን እና ግሩፓችንን **Join** ያድርጉ፦"
+        "ወቅታዊ መረጃዎችን፣ ትምህርቶችን እና ማስታወቂያዎችን ለማግኘት እባክዎ ከታች ያሉትን ቁልፎች በመጫን **Join** ያድርጉ፦"
     )
 
     await update.message.reply_text(
