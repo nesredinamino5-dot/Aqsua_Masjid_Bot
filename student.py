@@ -203,7 +203,7 @@ async def reg_get_year(update: Update, context: ContextTypes.DEFAULT_TYPE):
         f"• **ስልክ:** `{phone}`\n"
         f"• **ዲፓርትመንት:** {dept if dept else 'አልተገለጸም'}\n"
         f"• **ዓመት:** {year_val if year_val else 'አልተገለጸም'}\n"
-        f"• **ቀን:** {datetime.now().strftime('%Y-%m-%d %H:%M')}"
+        f"• **ቀን:** {db.get_ethiopia_now().strftime('%Y-%m-%d %H:%M')}"
     )
 
     for admin_id in ADMIN_IDS:
@@ -426,7 +426,7 @@ async def pay_get_screenshot(update: Update, context: ContextTypes.DEFAULT_TYPE)
         f"📱 **ስልክ:** `{student['phone']}`\n"
         f"📅 **ወር:** {month_name} ({year})\n"
         f"💵 **መጠን:** {amount:.0f} ብር\n"
-        f"⏱ **ሰዓት:** {datetime.now().strftime('%Y-%m-%d %H:%M')}"
+        f"⏱ **ሰዓት:** {db.get_ethiopia_now().strftime('%Y-%m-%d %H:%M')}"
     )
 
     for admin_id in ADMIN_IDS:

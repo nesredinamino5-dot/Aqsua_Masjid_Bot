@@ -1,6 +1,13 @@
 import sqlite3
 import os
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
+
+ETHIOPIA_TZ = timezone(timedelta(hours=3))
+
+
+def get_ethiopia_now():
+    """Return current datetime in Ethiopian Local Time (UTC+3 / East Africa Time)."""
+    return datetime.now(ETHIOPIA_TZ)
 
 DATABASE_PATH = os.path.join(
     os.path.dirname(__file__),
@@ -211,7 +218,7 @@ def get_payment_by_id(payment_id: int):
 def update_payment_status(payment_id: int, status: str, reviewed_by: int, rejection_reason: str = None):
     conn = get_connection()
     cursor = conn.cursor()
-    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    now = get_ethiopia_now().strftime("%Y-%m-%d %H:%M:%S")
     cursor.execute("""
         UPDATE payments
         SET status = ?, reviewed_by = ?, reviewed_at = ?, rejection_reason = ?

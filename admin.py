@@ -189,7 +189,7 @@ async def approve_payment_handler(query, context: ContextTypes.DEFAULT_TYPE, pay
         f"📅 **ወር:** {m_name} ({payment['year']})\n"
         f"💵 **መጠን:** {payment['amount']:.0f} ብር\n"
         f"👮‍♂️ **ያፀደቀው አድሚን:** {admin_name}\n"
-        f"⏱ **የፀደቀበት ሰዓት:** {datetime.now().strftime('%Y-%m-%d %H:%M')}"
+        f"⏱ **የፀደቀበት ሰዓት:** {db.get_ethiopia_now().strftime('%Y-%m-%d %H:%M')}"
     )
 
     try:
