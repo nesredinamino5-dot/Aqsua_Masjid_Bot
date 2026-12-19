@@ -32,13 +32,19 @@ ETHIOPIAN_MONTHS = [
 
 
 def get_student_main_keyboard(student_registered: bool = False, is_admin: bool = False):
+    if is_admin:
+        keyboard = [
+            [KeyboardButton("💰 ድጋፍ ለመክፈል"), KeyboardButton("📋 የክፍያ ታሪክ")],
+            [KeyboardButton("🏦 የባንክ ሂሳብ"), KeyboardButton("👤 የኔ መገለጫ")],
+            [KeyboardButton("⚙️ የአድሚን ፓነል"), KeyboardButton("❓ እገዛ")]
+        ]
+        return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+
     if not student_registered:
         keyboard = [
             [KeyboardButton("📝 ተመዝገብ")],
             [KeyboardButton("❓ እገዛ")]
         ]
-        if is_admin:
-            keyboard.append([KeyboardButton("⚙️ የአድሚን ፓነል")])
         return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
 
     keyboard = [
@@ -46,9 +52,6 @@ def get_student_main_keyboard(student_registered: bool = False, is_admin: bool =
         [KeyboardButton("🏦 የባንክ ሂሳብ"), KeyboardButton("👤 የኔ መገለጫ")],
         [KeyboardButton("❓ እገዛ")]
     ]
-    if is_admin:
-        keyboard.append([KeyboardButton("⚙️ የአድሚን ፓነል")])
-
     return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
 
 
