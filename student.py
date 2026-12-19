@@ -36,13 +36,14 @@ def get_student_main_keyboard(student_registered: bool = False, is_admin: bool =
         keyboard = [
             [KeyboardButton("💰 ድጋፍ ለመክፈል"), KeyboardButton("📋 የክፍያ ታሪክ")],
             [KeyboardButton("🏦 የባንክ ሂሳብ"), KeyboardButton("👤 የኔ መገለጫ")],
-            [KeyboardButton("⚙️ የአድሚን ፓነል"), KeyboardButton("❓ እገዛ")]
+            [KeyboardButton("📢 የጀመዓችን ቻናሎች"), KeyboardButton("❓ እገዛ")],
+            [KeyboardButton("⚙️ የአድሚን ፓነል")]
         ]
         return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
 
     if not student_registered:
         keyboard = [
-            [KeyboardButton("📝 ተመዝገብ")],
+            [KeyboardButton("📝 ተመዝገብ"), KeyboardButton("📢 የጀመዓችን ቻናሎች")],
             [KeyboardButton("❓ እገዛ")]
         ]
         return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
@@ -50,7 +51,7 @@ def get_student_main_keyboard(student_registered: bool = False, is_admin: bool =
     keyboard = [
         [KeyboardButton("💰 ድጋፍ ለመክፈል"), KeyboardButton("📋 የክፍያ ታሪክ")],
         [KeyboardButton("🏦 የባንክ ሂሳብ"), KeyboardButton("👤 የኔ መገለጫ")],
-        [KeyboardButton("❓ እገዛ")]
+        [KeyboardButton("📢 የጀመዓችን ቻናሎች"), KeyboardButton("❓ እገዛ")]
     ]
     return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
 
@@ -562,6 +563,27 @@ async def view_profile(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "መረጃዎን ለማስተካከል እንደገና **/register** ማድረግ ይችላሉ።"
     )
     await update.message.reply_text(msg, parse_mode="Markdown")
+
+
+async def view_channels(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    channel_link = db.get_setting("channel_link", "https://t.me/Aqsua_Masjid_Channel")
+    group_link = db.get_setting("group_link", "https://t.me/Aqsua_Masjid_Group")
+
+    keyboard = [
+        [InlineKeyboardButton("📢 ይፋዊ ቴሌግራም ቻናል", url=channel_link)],
+        [InlineKeyboardButton("💬 የጀመዓ የውይይት ግሩፕ", url=group_link)]
+    ]
+
+    msg = (
+        "📢 **የአል-አቅሷ መስጂድ ይፋዊ ቻናሎች እና ግሩፖች**\n\n"
+        "ወቅታዊ መረጃዎችን፣ ትምህርቶችን እና ማስታወቂያዎችን ለማግኘት እባክዎ ከታች ያሉትን ቁልፎች በመጫን ቻናላችንን እና ግሩፓችንን **Join** ያድርጉ፦"
+    )
+
+    await update.message.reply_text(
+        msg,
+        parse_mode="Markdown",
+        reply_markup=InlineKeyboardMarkup(keyboard)
+    )
 
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):

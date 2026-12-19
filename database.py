@@ -78,7 +78,9 @@ def initialize_database():
         "account_number": "CBE: 1000626029373 | BOA: 187945704",
         "telebirr": "0911223344",
         "monthly_amount": "100",
-        "instructions": "እባክዎ ክፍያ ሲፈጽሙ በምክንያት ቦታ ስምዎን ይፃፉ እና ደረሰኙን ወይም ስክሪንሾቱን በቦቱ ይላኩ።"
+        "instructions": "እባክዎ ክፍያ ሲፈጽሙ በምክንያት ቦታ ስምዎን ይፃፉ እና ደረሰኙን ወይም ስክሪንሾቱን በቦቱ ይላኩ።",
+        "channel_link": "https://t.me/Aqsua_Masjid_Channel",
+        "group_link": "https://t.me/Aqsua_Masjid_Group"
     }
 
     for key, val in default_settings.items():

@@ -163,6 +163,7 @@ def main():
     app.add_handler(CommandHandler("history", student.view_history))
     app.add_handler(CommandHandler("bank", student.view_bank_info))
     app.add_handler(CommandHandler("profile", student.view_profile))
+    app.add_handler(CommandHandler("channels", student.view_channels))
 
     # Admin Commands
     app.add_handler(CommandHandler("admin", admin.admin_panel))
@@ -176,6 +177,7 @@ def main():
     app.add_handler(MessageHandler(filters.Regex("ባንክ ሂሳብ"), student.view_bank_info))
     app.add_handler(MessageHandler(filters.Regex("መገለጫ"), student.view_profile))
     app.add_handler(MessageHandler(filters.Regex("እገዛ"), student.help_command))
+    app.add_handler(MessageHandler(filters.Regex("ቻናል|ግሩፕ|ጀመዓ"), student.view_channels))
     app.add_handler(MessageHandler(filters.Regex("የአድሚን ፓነል"), admin.admin_panel))
 
     # Admin Callbacks Handler
